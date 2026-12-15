@@ -13,6 +13,12 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
+# Dataset / training artifacts (Jobsheet 05)
+data/
+figures/
+*.pth
+*.pt
+
 # Environment / secrets
 .env
 .env.*

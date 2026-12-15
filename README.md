@@ -8,7 +8,7 @@
 
 ## Deskripsi Repository
 
-Repository ini merupakan arsip tugas mata kuliah Visi Komputer. Di dalamnya berisi kumpulan jobsheet/praktikum yang dikerjakan selama perkuliahan, mencakup topik klasifikasi gambar, regresi berbasis citra, serta analisis pose dan geometri tubuh menggunakan Python dan pustaka pendukung seperti TensorFlow/Keras, scikit-learn, OpenCV, dan MediaPipe.
+Repository ini merupakan arsip tugas mata kuliah Visi Komputer. Di dalamnya berisi kumpulan jobsheet/praktikum yang dikerjakan selama perkuliahan, mencakup topik klasifikasi gambar, regresi berbasis citra, analisis pose dan geometri tubuh, serta segmentasi semantik berbasis deep learning menggunakan Python dan pustaka pendukung seperti TensorFlow/Keras, scikit-learn, OpenCV, MediaPipe, dan PyTorch.
 
 ## Daftar Jobsheet
 
@@ -36,7 +36,16 @@ Membahas deteksi landmark tubuh/wajah/tangan secara real-time menggunakan MediaP
 - **D5 — Pengenalan Gestur Tangan:** mengklasifikasikan gestur (mis. ROCK/PAPER/SCISSORS/OK/THUMBS_UP) berdasarkan relasi geometris antar landmark, serta mengukur waktu respons per frame.
 - **D6 — Analisis Gerakan Tubuh & Penghitung Aktivitas:** menghitung repetisi squat dan push-up menggunakan sudut/rasio tubuh dengan logika kondisi dan debounce, dilengkapi uji logika penghitung berbasis simulasi (tanpa kamera).
 
+### 4. Jobsheet 05 — Segmentasi Semantik Berbasis Deep Learning (`Praktikum_05_Segmentasi_Semantik.ipynb`)
+Membahas segmentasi semantik piksel-per-piksel menggunakan PyTorch pada dataset Oxford-IIIT Pet:
+- **D1 — Mengenal Data Segmentasi (Oxford-IIIT Pet):** memuat citra dan trimap, mengonversi ke masker biner (hewan/latar) dengan masker valid untuk piksel batas.
+- **D2 — Membangun & Melatih U-Net dari Nol:** membangun arsitektur U-Net (encoder-decoder + skip connection) dan melatihnya dengan loss gabungan BCE + Dice.
+- **D3 — Metrik Evaluasi Segmentasi:** menghitung IoU, Dice, pixel accuracy, dan mIoU, serta memvisualisasikan prediksi.
+- **D4 — Transfer Learning dengan DeepLabV3:** fine-tuning DeepLabV3-MobileNetV3 (torchvision) dengan learning rate berbeda untuk backbone dan head.
+- **D5 — Fine-Tuning SegFormer-B0:** fine-tuning SegFormer-B0 (Hugging Face Transformers) untuk segmentasi biner.
+- **D6 — Perbandingan Model & Analisis Kesalahan:** membandingkan ketiga model (tabel metrik/parameter/waktu) dan menganalisis kasus IoU terendah dengan peta TP/FP/FN.
+
 ## Catatan
 
 - Model MediaPipe (`*.task`) disertakan di repository untuk mendukung Jobsheet 04.
-- Folder environment lokal (`venv/`, `.venv/`) tidak diikutsertakan ke repository (lihat `.gitignore`).
+- Folder environment lokal (`venv/`, `.venv/`) dan artefak unduhan/hasil pelatihan (`data/`, `figures/`) tidak diikutsertakan ke repository (lihat `.gitignore`).
